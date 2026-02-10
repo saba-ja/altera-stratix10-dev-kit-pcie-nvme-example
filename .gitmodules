@@ -1,0 +1,6 @@
+[submodule "gsrd-socfpga"]
+	path = gsrd-socfpga
+	url = https://github.com/altera-fpga/gsrd-socfpga.git
+[submodule "stratix10-ed-gsrd"]
+	path = stratix10-ed-gsrd
+	url = https://github.com/altera-fpga/stratix10-ed-gsrd.git
