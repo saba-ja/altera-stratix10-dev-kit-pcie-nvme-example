@@ -1,0 +1,37 @@
+From 3ad5ce690c64e023ecf8e3f7507478e5f7b7a6e3 Mon Sep 17 00:00:00 2001
+From: saba-ja <saba@socsilicon.com>
+Date: Mon, 9 Feb 2026 22:14:26 -0800
+Subject: [PATCH] SJ: fixed the RBF build issue
+
+---
+ s10_soc_devkit_ghrd/Makefile | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/s10_soc_devkit_ghrd/Makefile b/s10_soc_devkit_ghrd/Makefile
+index c740225..9272b37 100755
+--- a/s10_soc_devkit_ghrd/Makefile
++++ b/s10_soc_devkit_ghrd/Makefile
+@@ -484,6 +484,11 @@ QUARTUS_DEPS += $(QUARTUS_QSF) $(QUARTUS_HDL_SOURCE) $(QUARTUS_MISC_SOURCE) $(QS
+ QUARTUS_OUTPUT_DIR := output_files
+ QUARTUS_SOF := $(QUARTUS_OUTPUT_DIR)/$(QUARTUS_BASE).sof
+ QUARTUS_SOF_WITH_HPS_DEBUG := $(patsubst %.sof,%_hps_debug.sof,$(QUARTUS_SOF))
++ifeq ($(BOOTS_FIRST),hps)
++QUARTUS_SOF_WITH_HPS := $(QUARTUS_SOF_WITH_HPS_DEBUG)
++else
++QUARTUS_SOF_WITH_HPS := $(QUARTUS_SOF)
++endif
+ QUARTUS_RBF := $(patsubst %.sof,%.rbf,$(QUARTUS_SOF_WITH_HPS))
+ QUARTUS_STAMP := $(call get_stamp_target,quartus)
+ 
+@@ -840,7 +845,7 @@ generate-s10-htile-soc-devkit-nand-baseline:
+ 
+ .PHONY: generate-s10-htile-soc-devkit-oobe-pcie-gen3x8
+ generate-s10-htile-soc-devkit-oobe-pcie-gen3x8:
+-	make generate_from_tcl_internal QUARTUS_DEVICE=1SX280HU2F50E1VGAS BOOTS_FIRST=hps ENABLE_PCIE=1
++	make generate_from_tcl_internal QUARTUS_DEVICE=1SX280HU2F50E1VGAS BOOTS_FIRST=hps ENABLE_PCIE=1 HPS_ENABLE_SGMII=0
+ 
+ ################################################
+ 
+-- 
+2.43.0
+
